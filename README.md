@@ -1,6 +1,6 @@
 # Simple Card List Application
 
-This is a simple web application that displays a list of products in card format, allowing users to view and delete products. It is built using React (Frontend) and Node.js/Express (Backend).
+This is a assignment test. It is built using React (Frontend) and Node.js/Express (Backend).
 
 ## Tech Stack
 
@@ -34,10 +34,3 @@ This is a simple web application that displays a list of products in card format
    npm start
    
    The application will open in your browser at `http://localhost:3000`.
-
-## Features
-
-- **Product List**: Fetches product data from the backend API.
-- **Random Images**: Each product is assigned a random image from Picsum Photos.
-- **Delete Functionality**: Click the trash icon on a card to delete the product (persists to backend).
-- **Responsive Design**: Cards adjust layout based on screen size.
