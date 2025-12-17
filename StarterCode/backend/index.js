@@ -1,14 +1,14 @@
 const express = require('express');
+const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 app.use(express.json());
+app.use(cors());
 
-//implement the CORS config
-
-//products array
+// products array
 let products = [
     { id: 1, name: 'Product 1', description: 'description 1', price: 100, imageUrl: '' },
     { id: 2, name: 'Product 2', description: 'description 2', price: 200, imageUrl: '' },
@@ -25,14 +25,26 @@ const fetchImageUrl = () => {
 
 //implement the get api for getting products
 app.get('/api/products', (req, res) => {
-
+    const data = products.map(item => ({
+        ...item,
+        imageUrl: fetchImageUrl()
+    }));
+    res.json(data);
 });
 
 //implement the delete api for deleting a product by Id
 app.delete('/api/products/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const index = products.findIndex(p => p.id === id);
     
+    if (index > -1) {
+        products.splice(index, 1);
+        res.status(200).send({ message: 'Deleted successfully' });
+    } else {
+        res.status(404).send({ message: 'Not found' });
+    }
 });
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
